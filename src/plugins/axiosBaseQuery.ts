@@ -1,6 +1,6 @@
 import { BASE_URL } from '@/constants/urls';
 import { refreshToken } from '@/utils/refreshToken';
-import axios from 'axios';
+import axios, { isAxiosError } from 'axios';
 
 import type { BaseQueryFn } from '@reduxjs/toolkit/query';
 import type { AxiosResponse, AxiosError } from 'axios';
@@ -38,7 +38,7 @@ export const axiosBaseQuery =
       const result = await makeRequest(auth ? getAuthHeaders() : {});
       return { data: result.data };
     } catch (axiosError: unknown) {
-      if (axios.isAxiosError(axiosError)) {
+      if (isAxiosError(axiosError)) {
         const error = axiosError as AxiosError;
 
         if (error.response?.status === 403) {

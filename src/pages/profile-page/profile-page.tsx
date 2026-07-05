@@ -2,6 +2,7 @@ import { useAppDispatch } from '@/hooks/redux';
 import { useLogoutMutation } from '@/store/api/authApi/authApi';
 import { setUser } from '@/store/modules/user/user-slice';
 import { Preloader } from '@krgaa/react-developer-burger-ui-components';
+import { useMemo } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 
 import type { NavItem } from './types';
@@ -17,26 +18,35 @@ export const ProfilePage = (): React.JSX.Element => {
       id: 1,
       name: 'Профиль',
       path: '/profile',
+      hint: 'В этом разделе вы можете изменить свои персональные данные',
     },
     {
       id: 2,
       name: 'История заказов',
       path: '/profile/orders',
+      hint: 'В этом разделе вы можете просмотреть свою историю заказов',
     },
     {
       id: 3,
       name: 'Выход',
       action: 'logout',
+      hint: 'В этом разделе вы можете изменить свои персональные данные',
     },
   ];
   const { pathname: currentPath } = useLocation();
   const handleNavClick = async (item: NavItem): Promise<void> => {
     if (item.action && item.action === 'logout') {
-      await logout();
+      await logout().unwrap();
       dispatch(setUser(null));
-      void navigate('/login');
+      await navigate('/login');
     }
   };
+
+  const currentHint: string = useMemo(() => {
+    return (
+      navItems.find((item: NavItem): boolean => item.path === currentPath)?.hint ?? ''
+    );
+  }, [currentPath]);
 
   if (isLoading) return <Preloader />;
 
@@ -55,9 +65,7 @@ export const ProfilePage = (): React.JSX.Element => {
             </li>
           ))}
         </ul>
-        <span className={`${styles.hint} text text_type_main-small`}>
-          В этом разделе вы можете изменить свои персональные данные
-        </span>
+        <span className={`${styles.hint} text text_type_main-small`}>{currentHint}</span>
       </nav>
       <div className={styles.content}>
         <Outlet />

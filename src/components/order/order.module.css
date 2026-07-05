@@ -7,9 +7,10 @@
   border-radius: 40px;
 }
 
-.list {
-  height: 100%;
-  overflow: auto;
+.name {
+  display: flex;
+  grid-area: name;
+  flex-direction: column;
 }
 
 .ingredients {
@@ -42,4 +43,22 @@
 .date {
   grid-area: date;
   justify-self: end;
+}
+
+.price {
+  display: flex;
+  grid-area: price;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.order .status_done {
+  color: #0cc;
+}
+
+.plus_count {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translateY(-50%) translateX(-50%);
 }

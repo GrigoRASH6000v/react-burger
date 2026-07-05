@@ -28,7 +28,7 @@ import { ConstructorElementPlaceholder } from '@components/constructor-element-p
 import { DropZone } from '@components/drop-zone/drop-zone';
 import { ErrorMessage } from '@components/error-message/error-message';
 import { Modal } from '@components/modal/modal';
-import { OrderDetails } from '@components/modals/order-details/order-details';
+import { OrderStatus } from '@components/modals/order-status/order-status';
 
 import type { IngredientForConstructor, ShortIngredient } from '@/types/Ingredient';
 
@@ -219,7 +219,7 @@ export const BurgerConstructor = (): React.JSX.Element => {
 
       {modalIsOpen && (
         <Modal onClose={closeModal}>
-          <OrderDetails identification={data?.order.number ?? ''} status="success" />
+          <OrderStatus identification={data?.order?.number ?? ''} status="success" />
         </Modal>
       )}
     </section>
