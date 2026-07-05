@@ -92,7 +92,7 @@ export const ordersApi = createApi({
           };
 
           socket.onclose = (): void => {
-            console.log(
+            console.warn(
               'Соединение разорвано. Проверка необходимости переподключения...'
             );
 
@@ -106,7 +106,7 @@ export const ordersApi = createApi({
           await cacheDataLoaded;
           connect();
         } catch (e) {
-          console.log(e);
+          console.warn(e);
         }
 
         try {
