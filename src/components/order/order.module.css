@@ -1,0 +1,45 @@
+.order {
+  display: grid;
+  grid-template-areas: 'number date' 'name name' 'ingredients price';
+  row-gap: 24px;
+  padding: 24px;
+  background-color: #1c1c21;
+  border-radius: 40px;
+}
+
+.list {
+  height: 100%;
+  overflow: auto;
+}
+
+.ingredients {
+  display: flex;
+  grid-area: ingredients;
+  padding-left: 0;
+}
+
+.ingredient {
+  position: relative;
+  width: 64px;
+  max-width: 100%;
+  height: 64px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.ingredient img.shadow {
+  filter: brightness(0.6);
+}
+
+.ingredient:not(:first-child) {
+  margin-left: -15px;
+}
+
+.number {
+  grid-area: number;
+}
+
+.date {
+  grid-area: date;
+  justify-self: end;
+}

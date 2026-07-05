@@ -2,6 +2,10 @@ body {
   margin: 0;
 }
 
+* {
+  box-sizing: border-box;
+}
+
 .text-centered {
   text-align: center;
 }
@@ -31,4 +35,25 @@ a {
     scrollbar-color: #8585ad #2f2f37;
     scrollbar-width: thin;
   }
+}
+
+.border-gradient {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 2px;
+  background-image: linear-gradient(#801ab2, #4c4cff);
+  background-clip: padding-box, border-box;
+  background-origin: border-box;
+  border-radius: 50%;
+}
+
+.border-gradient img {
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  background-color: #1c1c21;
+  border: 2px solid #1c1c21;
+  border-radius: 50%;
+  object-fit: cover;
 }

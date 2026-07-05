@@ -12,6 +12,8 @@
 .container {
   position: relative;
   z-index: 2;
+  display: grid;
+  grid-template-rows: auto 1fr;
   box-sizing: border-box;
   width: 100%;
   max-width: 720px;
@@ -37,4 +39,8 @@
   background-color: transparent;
   border: none;
   cursor: pointer;
+}
+
+.modal_body {
+  overflow: hidden;
 }

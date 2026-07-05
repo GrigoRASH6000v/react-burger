@@ -8,6 +8,7 @@ import { ForgotPasswordPage } from '@pages/forgot-password-page/forgot-password-
 import { Home } from '@pages/home/home';
 import { IngredientDetails } from '@pages/ingridient-details/ingridient-details';
 import { LoginPage } from '@pages/login-page/login-page';
+import { OrderDetailPage } from '@pages/order-detail/order-detail';
 import { OrdersPage } from '@pages/profile-page/orders-page/orders-page';
 import { ProfileForm } from '@pages/profile-page/profile-form/profile-form';
 import { ProfilePage } from '@pages/profile-page/profile-page';
@@ -68,11 +69,19 @@ export const router = createBrowserRouter([
                 path: '/profile/orders',
                 Component: OrdersPage,
               },
+              {
+                path: '/profile/orders/:id',
+                Component: OrderDetailPage,
+              },
             ],
           },
           {
             path: '/feed',
             Component: FeedPage,
+          },
+          {
+            path: '/feed/:id',
+            Component: OrderDetailPage,
           },
         ],
       },

@@ -1,4 +1,4 @@
-export type OrderDetailsProps = {
+export type OrderStatusProps = {
   identification: string | number;
   status: string;
 };

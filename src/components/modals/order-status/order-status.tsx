@@ -1,13 +1,13 @@
 import doneImg from '@/assets/images/done.svg';
 
-import type { OrderDetailsProps } from './types.ts';
+import type { OrderStatusProps } from './types.ts';
 
-import styles from './order-details.module.css';
+import styles from './order-status.module.css';
 
-export const OrderDetails = ({
+export const OrderStatus = ({
   identification,
   status = 'success',
-}: OrderDetailsProps): React.JSX.Element => {
+}: OrderStatusProps): React.JSX.Element => {
   return (
     <div className={styles.container}>
       <h3 className="mb-8 text text_type_digits-large">{identification}</h3>

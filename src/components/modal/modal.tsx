@@ -12,6 +12,7 @@ export const Modal = ({
   onClose,
   children,
   title,
+  titleClass = 'text text_type_main-large',
 }: ModalProps): React.JSX.Element | null => {
   const container = useMemo(() => {
     let containerEl = document.getElementById('modal');
@@ -46,7 +47,7 @@ export const Modal = ({
       <ModalOverlay onClick={onClose} />
       <div className={styles.container}>
         <div className={styles.header}>
-          {title && <h2 className="text text_type_main-large">{title}</h2>}
+          {title && <h2 className={titleClass}>{title}</h2>}
           <button
             className={styles.close_button}
             onClick={onClose}
@@ -55,7 +56,7 @@ export const Modal = ({
             <CloseIcon type="primary" />
           </button>
         </div>
-        <div className="modal-body">{children}</div>
+        <div className={styles.modal_body}>{children}</div>
       </div>
     </div>,
     container
