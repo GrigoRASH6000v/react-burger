@@ -1,13 +1,11 @@
 import { OrderDetail } from '@/components/modals/order-detail/order-detail';
 import { useGetOrderQuery } from '@/store/api/ordersApi';
-import { selectOrderById } from '@/store/modules/orders/orders-slice';
 import { Preloader } from '@krgaa/react-developer-burger-ui-components';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams, useOutletContext } from 'react-router-dom';
 
 import { Modal } from '@components/modal/modal';
-import { useAppSelector } from '@hooks/redux';
 
-import type { RootState } from '@/store';
+import type { Order } from '@/types/orders';
 
 export const OrderDetailPage = (): React.JSX.Element | null => {
   const { id } = useParams<{ id: string }>();
@@ -21,14 +19,13 @@ export const OrderDetailPage = (): React.JSX.Element | null => {
   const from = (location.state as { from?: string })?.from ?? `/${parentRoute}`;
 
   const navigate = useNavigate();
+  const { orders } = useOutletContext<{ orders: Order[] }>();
 
-  const orderFromStore = useAppSelector((state: RootState) =>
-    selectOrderById(state)(id ?? '')
-  );
+  const orderFromContext = orders?.length ? orders.find((el) => el._id === id) : null;
 
-  const { data, isLoading } = useGetOrderQuery(id ?? '', { skip: !!orderFromStore });
+  const { data, isLoading } = useGetOrderQuery(id ?? '', { skip: !!orderFromContext });
 
-  const order = orderFromStore ?? data?.order ?? null;
+  const order = orderFromContext ?? data?.order ?? null;
 
   const handleClose = (): void => {
     void navigate(from);

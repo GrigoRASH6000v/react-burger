@@ -1,15 +1,17 @@
-import { useAppSelector } from '@/hooks/redux';
-import { selectTotal, selectTotalToday } from '@/store/modules/orders/orders-slice';
-
 import type { FormattedList } from './types';
 import type { Order as OrderType, Statuses } from '@/types/orders';
 
 import styles from './order-statistic.module.css';
 
-export const OrderStatistic = ({ list }: { list: OrderType[] }): React.JSX.Element => {
-  const total = useAppSelector(selectTotal);
-  const totalToday = useAppSelector(selectTotalToday);
-
+export const OrderStatistic = ({
+  list,
+  totalToday,
+  total,
+}: {
+  list: OrderType[];
+  total: number;
+  totalToday: number;
+}): React.JSX.Element => {
   const formattedList = list.reduce(
     (acc, order: OrderType): FormattedList => {
       const status: Statuses = order.status;

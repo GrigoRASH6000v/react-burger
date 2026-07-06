@@ -1,14 +1,18 @@
 import { Order } from '@/components/order/order';
-import { useAppSelector } from '@/hooks/redux';
-import { selectOrders } from '@/store/modules/orders/orders-slice';
-import { Link } from 'react-router-dom';
+import { useGetHistoryQuery } from '@/store/api/ordersApi';
+import { Preloader } from '@krgaa/react-developer-burger-ui-components';
+import { Link, Outlet } from 'react-router-dom';
 
 import type { Order as OrderType } from '@/types/orders.ts';
 
 import styles from './orders-page.module.css';
 
 export const OrdersPage = (): React.JSX.Element => {
-  const orders: OrderType[] = useAppSelector(selectOrders);
+  const { data, isLoading } = useGetHistoryQuery();
+
+  const orders: OrderType[] = data?.orders ?? [];
+  if (isLoading) return <Preloader />;
+
   return (
     <div className={styles.orders_page}>
       <ul className={styles.list}>
@@ -21,6 +25,7 @@ export const OrdersPage = (): React.JSX.Element => {
             </li>
           ))}
       </ul>
+      <Outlet context={orders} />
     </div>
   );
 };

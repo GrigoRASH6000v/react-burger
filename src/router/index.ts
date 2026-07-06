@@ -51,6 +51,16 @@ export const router = createBrowserRouter([
         ],
       },
       {
+        path: '/feed',
+        Component: FeedPage,
+        children: [
+          {
+            path: '/feed/:id',
+            Component: OrderDetailPage,
+          },
+        ],
+      },
+      {
         Component: ProtectedRoutes,
         children: [
           {
@@ -68,20 +78,14 @@ export const router = createBrowserRouter([
               {
                 path: '/profile/orders',
                 Component: OrdersPage,
-              },
-              {
-                path: '/profile/orders/:id',
-                Component: OrderDetailPage,
+                children: [
+                  {
+                    path: '/profile/orders/:id',
+                    Component: OrderDetailPage,
+                  },
+                ],
               },
             ],
-          },
-          {
-            path: '/feed',
-            Component: FeedPage,
-          },
-          {
-            path: '/feed/:id',
-            Component: OrderDetailPage,
           },
         ],
       },

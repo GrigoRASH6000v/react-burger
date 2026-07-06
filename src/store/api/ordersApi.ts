@@ -1,11 +1,10 @@
-import { WS_BASE_URL } from '@/constants/urls';
 import { axiosBaseQuery } from '@/plugins/axiosBaseQuery.ts';
-import { refreshToken } from '@/utils/refreshToken';
+import { createSocket } from '@/utils/createSocket';
 import { createApi } from '@reduxjs/toolkit/query/react';
 
 import type { Order } from '@/types/orders';
 
-type OrderResponse = {
+export type OrderResponse = {
   success: boolean;
   orders: Order[];
   total: number;
@@ -25,22 +24,19 @@ export type CreateOrderPayload = {
   ingredients: string[];
 };
 
-let socket: WebSocket | null = null;
-let isUnsubscribed = false;
-let reconnectTimerId: ReturnType<typeof setTimeout> | null = null;
-
 export const ordersApi = createApi({
   reducerPath: 'ordersApi',
   baseQuery: axiosBaseQuery(),
   tagTypes: ['Orders'],
+  keepUnusedDataFor: 5,
   endpoints: (builder) => ({
-    getOrders: builder.query<OrderResponse, void>({
+    getHistory: builder.query<OrderResponse, void>({
       query: () => ({
         url: '/orders',
         method: 'GET',
         auth: true,
       }),
-      async onCacheEntryAdded(
+      onCacheEntryAdded: (
         _,
         {
           // eslint-disable-next-line  @typescript-eslint/unbound-method
@@ -48,76 +44,36 @@ export const ordersApi = createApi({
           cacheEntryRemoved,
           cacheDataLoaded,
         }
-      ): Promise<void> {
-        const connect = (): void => {
-          const RECONNECT_PERIOD = 3000;
-
-          if (reconnectTimerId) {
-            clearTimeout(reconnectTimerId);
-            reconnectTimerId = null;
-          }
-
-          const token = localStorage.getItem('accessToken');
-          const clearedToken = token?.replace('Bearer ', '');
-          socket = new WebSocket(`${WS_BASE_URL}/orders/all/?token=${clearedToken}`);
-
-          socket.onmessage = async (event: MessageEvent<string>): Promise<void> => {
-            let parsed: unknown;
-            try {
-              parsed = JSON.parse(event.data);
-            } catch (e) {
-              console.error('Ошибка парсинга JSON', e);
-              return;
-            }
-
-            if (typeof parsed === 'object' && parsed !== null && 'success' in parsed) {
-              const message = parsed as OrderResponse;
-
-              if (message.message === 'Invalid or missing token') {
-                const newToken = await refreshToken();
-                socket?.close();
-
-                if (newToken) {
-                  connect();
-                } else {
-                  console.error('Не удалось обновить токен');
-                }
-                return;
-              }
-
-              updateCachedData(() => message);
-            } else {
-              console.warn('Получено сообщение неподходящего формата', parsed);
-            }
-          };
-
-          socket.onclose = (): void => {
-            console.warn(
-              'Соединение разорвано. Проверка необходимости переподключения...'
-            );
-
-            if (!isUnsubscribed) {
-              reconnectTimerId = setTimeout(connect, RECONNECT_PERIOD);
-            }
-          };
-        };
-
-        try {
-          await cacheDataLoaded;
-          connect();
-        } catch (e) {
-          console.warn(e);
+      ) =>
+        createSocket({
+          updateCachedData,
+          cacheEntryRemoved,
+          cacheDataLoaded,
+          url: '/orders',
+          auth: true,
+        }),
+    }),
+    getOrders: builder.query<OrderResponse, void>({
+      query: () => ({
+        url: '/orders/all',
+        method: 'GET',
+      }),
+      onCacheEntryAdded: (
+        _,
+        {
+          // eslint-disable-next-line  @typescript-eslint/unbound-method
+          updateCachedData,
+          cacheEntryRemoved,
+          cacheDataLoaded,
         }
-
-        try {
-          await cacheEntryRemoved;
-        } finally {
-          isUnsubscribed = true;
-          reconnectTimerId && clearTimeout(reconnectTimerId);
-
-          socket?.close();
-        }
-      },
+      ) =>
+        createSocket({
+          updateCachedData,
+          cacheEntryRemoved,
+          cacheDataLoaded,
+          url: '/orders/all',
+          auth: false,
+        }),
     }),
     getOrder: builder.query<{ order: Order; success: boolean }, string>({
       query: (id) => ({
@@ -137,4 +93,9 @@ export const ordersApi = createApi({
   }),
 });
 
-export const { useGetOrdersQuery, useCreateOrderMutation, useGetOrderQuery } = ordersApi;
+export const {
+  useGetHistoryQuery,
+  useGetOrdersQuery,
+  useCreateOrderMutation,
+  useGetOrderQuery,
+} = ordersApi;
