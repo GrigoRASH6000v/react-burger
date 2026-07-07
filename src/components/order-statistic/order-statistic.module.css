@@ -1,0 +1,70 @@
+.grid {
+  display: grid;
+  grid-template:
+    'statuses' 1fr
+    'completed-all' auto
+    'completed-today' auto;
+  gap: 60px 36px;
+  height: 100%;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.statuses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-area: statuses;
+  gap: 30px;
+  margin-bottom: auto;
+}
+
+.done {
+  display: grid;
+  grid-area: done;
+  overflow: hidden;
+}
+
+.at_work {
+  display: grid;
+  grid-area: at-work;
+  overflow: hidden;
+}
+
+.completed_today {
+  display: flex;
+  grid-area: completed-today;
+  flex-direction: column;
+}
+
+.completed_all {
+  display: flex;
+  grid-area: completed-all;
+  flex-direction: column;
+}
+
+.status {
+  display: grid;
+  overflow: hidden;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  margin: 0;
+  padding-left: 0;
+
+  li:not(:last-child) {
+    margin-bottom: 8px;
+  }
+}
+
+.number_accent {
+  color: #0cc;
+}
+
+.grid .big_digit {
+  font-weight: 400;
+  font-size: 144px;
+  line-height: 0.8;
+}

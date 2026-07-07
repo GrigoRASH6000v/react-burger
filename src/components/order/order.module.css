@@ -1,0 +1,64 @@
+.order {
+  display: grid;
+  grid-template-areas: 'number date' 'name name' 'ingredients price';
+  row-gap: 24px;
+  padding: 24px;
+  background-color: #1c1c21;
+  border-radius: 40px;
+}
+
+.name {
+  display: flex;
+  grid-area: name;
+  flex-direction: column;
+}
+
+.ingredients {
+  display: flex;
+  grid-area: ingredients;
+  padding-left: 0;
+}
+
+.ingredient {
+  position: relative;
+  width: 64px;
+  max-width: 100%;
+  height: 64px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.ingredient img.shadow {
+  filter: brightness(0.6);
+}
+
+.ingredient:not(:first-child) {
+  margin-left: -15px;
+}
+
+.number {
+  grid-area: number;
+}
+
+.date {
+  grid-area: date;
+  justify-self: end;
+}
+
+.price {
+  display: flex;
+  grid-area: price;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.order .status_done {
+  color: #0cc;
+}
+
+.plus_count {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translateY(-50%) translateX(-50%);
+}

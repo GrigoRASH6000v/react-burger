@@ -3,4 +3,5 @@ export type NavItem = {
   name: string;
   path?: string;
   action?: string;
+  hint: string;
 };

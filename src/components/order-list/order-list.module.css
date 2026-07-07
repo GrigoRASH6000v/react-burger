@@ -1,0 +1,11 @@
+.list {
+  flex-direction: column;
+  max-height: 100%;
+  margin: 0;
+  padding-left: 0;
+  overflow: auto;
+}
+
+.item:not(:last-child) {
+  margin-bottom: 14px;
+}

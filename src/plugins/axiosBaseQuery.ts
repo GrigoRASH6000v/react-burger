@@ -1,5 +1,6 @@
 import { BASE_URL } from '@/constants/urls';
-import axios from 'axios';
+import { refreshToken } from '@/utils/refreshToken';
+import axios, { isAxiosError } from 'axios';
 
 import type { BaseQueryFn } from '@reduxjs/toolkit/query';
 import type { AxiosResponse, AxiosError } from 'axios';
@@ -37,34 +38,15 @@ export const axiosBaseQuery =
       const result = await makeRequest(auth ? getAuthHeaders() : {});
       return { data: result.data };
     } catch (axiosError: unknown) {
-      if (axios.isAxiosError(axiosError)) {
+      if (isAxiosError(axiosError)) {
         const error = axiosError as AxiosError;
 
         if (error.response?.status === 403) {
-          const refreshToken = localStorage.getItem('refreshToken');
+          const newToken = await refreshToken();
 
-          if (refreshToken) {
-            try {
-              const refreshResponse = await axios.post<{
-                success: boolean;
-                accessToken: string;
-                refreshToken: string;
-              }>(`${BASE_URL}/auth/token`, { token: refreshToken });
-
-              if (refreshResponse.data.success) {
-                const { accessToken, refreshToken: newRefreshToken } =
-                  refreshResponse.data;
-                localStorage.setItem('accessToken', accessToken);
-                localStorage.setItem('refreshToken', newRefreshToken);
-
-                const result = await makeRequest(getAuthHeaders());
-                return { data: result.data };
-              }
-            } catch (refreshError) {
-              localStorage.removeItem('accessToken');
-              localStorage.removeItem('refreshToken');
-              console.error('Failed to refresh token', refreshError);
-            }
+          if (newToken) {
+            const result = await makeRequest(getAuthHeaders());
+            return { data: result.data };
           }
         }
 

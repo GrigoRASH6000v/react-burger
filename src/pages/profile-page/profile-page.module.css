@@ -1,12 +1,14 @@
 .profile {
   display: flex;
-  padding-top: 120px;
+  width: 100%;
+  padding-top: 37px;
   column-gap: 60px;
 }
 
 .navigation_list {
   display: flex;
   flex-direction: column;
+  margin-top: 114px;
   margin-bottom: 93px;
   padding-left: 0;
 }
@@ -33,4 +35,5 @@
 .content {
   display: flex;
   align-items: start;
+  width: 100%;
 }
