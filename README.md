@@ -37,3 +37,15 @@
 		'@utils': path.resolve(__dirname, './src/utils'),
 	},
 ```
+
+Для деплоя на сервер используются файл deploy.ps1, для запуска: Открыть powershell и запустить ./deploy.sh
+
+```
+npm run build
+npm run deploy
+```
+
+ссылка на сайт: https://nepman.website/
+
+
+

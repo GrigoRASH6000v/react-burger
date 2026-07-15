@@ -61,9 +61,8 @@ export const BurgerIngredients = (): React.JSX.Element => {
   const groupedIngredientsByType = useMemo(() => {
     return ingredientsWithCount.reduce(
       (acc, ingredient) => {
-        if (!acc[ingredient.type]) {
-          acc[ingredient.type] = [];
-        }
+        if (!ingredient.type) return acc;
+        acc[ingredient.type] ??= [];
         acc[ingredient.type].push(ingredient);
         return acc;
       },
@@ -122,10 +121,15 @@ export const BurgerIngredients = (): React.JSX.Element => {
       <div
         ref={bodyRef}
         className={`${styles.body} custom-scroll`}
+        data-testid="burger-ingredients"
         onScroll={handleScroll}
       >
         {Object.keys(groupedIngredientsByType).map((key) => (
-          <div key={`group-${key}`} id={key}>
+          <div
+            key={`group-${key}`}
+            id={key}
+            data-testid={`burger-ingredients-group-${key}`}
+          >
             <h2>{getGroupTitle(key)}</h2>
             <ul className={styles.body_list}>
               {groupedIngredientsByType[key].map((ingredient) => (

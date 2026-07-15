@@ -1,5 +1,6 @@
 import { DragItem } from '@/components/drag-item/drag-item';
 import { useAppSelector, useAppDispatch } from '@/hooks/redux';
+import { useMetrika } from '@/hooks/useMetrika';
 import { useModal } from '@/hooks/useModal';
 import { useCreateOrderMutation } from '@/store/api/ordersApi';
 import {
@@ -28,13 +29,14 @@ import { ConstructorElementPlaceholder } from '@components/constructor-element-p
 import { DropZone } from '@components/drop-zone/drop-zone';
 import { ErrorMessage } from '@components/error-message/error-message';
 import { Modal } from '@components/modal/modal';
-import { OrderStatus } from '@components/modals/order-status/order-status';
 
 import type { IngredientForConstructor, ShortIngredient } from '@/types/Ingredient';
+import type { OrderStatusProps } from '@components/modals/order-status/types';
 
 import styles from './burger-constructor.module.css';
 
 export const BurgerConstructor = (): React.JSX.Element => {
+  const ym = useMetrika();
   const navigate = useNavigate();
   const location = useLocation();
   const { modalIsOpen, closeModal, openModal } = useModal();
@@ -44,6 +46,9 @@ export const BurgerConstructor = (): React.JSX.Element => {
   const [dragItemType, setDragItemType] = useState<string | null>(null);
   const [addOrder, { isLoading, data }] = useCreateOrderMutation();
   const [isError, setIsError] = useState(false);
+
+  const [ModalComponent, setModalComponent] =
+    useState<React.ComponentType<OrderStatusProps> | null>(null);
   const dispatch = useAppDispatch();
 
   const orderButtonIsDisabled: boolean = useMemo(() => {
@@ -53,6 +58,8 @@ export const BurgerConstructor = (): React.JSX.Element => {
   const price = useAppSelector(getPrice);
 
   const handleCreateOrder = (): void => {
+    ym('reachGoal', 'create-order');
+
     if (!user) {
       void navigate('/login', { state: { from: location } });
       return;
@@ -65,9 +72,15 @@ export const BurgerConstructor = (): React.JSX.Element => {
 
     addOrder({ ingredients: payload })
       .unwrap()
-      .then(({ success }): void => {
+      .then(async ({ success }): Promise<void> => {
         if (success) {
-          openModal();
+          const loadResult =
+            await import('@components/modals/order-status/order-status.tsx');
+          if (loadResult?.OrderStatus) {
+            setModalComponent(() => loadResult.OrderStatus);
+            openModal();
+          }
+
           dispatch(clearConstructor());
         }
       })
@@ -108,6 +121,7 @@ export const BurgerConstructor = (): React.JSX.Element => {
         <>
           <DropZone
             type="bun"
+            dataTestid="constructor-dropzone-bun-1"
             accept="INGREDIENT"
             canDrop={canDrop}
             onDrop={handleOnDrop}
@@ -134,6 +148,7 @@ export const BurgerConstructor = (): React.JSX.Element => {
           </DropZone>
           <DropZone
             type="filling"
+            dataTestid="constructor-dropzone-filling"
             accept="INGREDIENT"
             canDrop={canDrop}
             onDrop={handleOnDrop}
@@ -175,6 +190,7 @@ export const BurgerConstructor = (): React.JSX.Element => {
           </DropZone>
           <DropZone
             type="bun"
+            dataTestid="constructor-dropzone-bun-2"
             accept="INGREDIENT"
             canDrop={canDrop}
             onDrop={handleOnDrop}
@@ -206,6 +222,7 @@ export const BurgerConstructor = (): React.JSX.Element => {
               <CurrencyIcon className={styles.footer_icon} type="primary" />
             </div>
             <Button
+              data-testid="create-order-button"
               disabled={orderButtonIsDisabled}
               onClick={handleCreateOrder}
               size="large"
@@ -217,9 +234,9 @@ export const BurgerConstructor = (): React.JSX.Element => {
         </>
       )}
 
-      {modalIsOpen && (
+      {modalIsOpen && ModalComponent && (
         <Modal onClose={closeModal}>
-          <OrderStatus identification={data?.order?.number ?? ''} status="success" />
+          <ModalComponent identification={data?.order?.number ?? ''} status="success" />
         </Modal>
       )}
     </section>

@@ -2,7 +2,7 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 import type { Ingredient } from '@/types/Ingredient';
 
-type IngredientState = {
+export type IngredientState = {
   list: Ingredient[];
 };
 

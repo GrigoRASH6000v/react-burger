@@ -37,4 +37,11 @@ export default defineConfig({
     open: true,
     port: 8085
   },
+  build: {
+    rollupOptions: {
+      output: {
+        chunkFileNames: 'assets/[name]-[hash].bundle.js',
+      }
+    }
+  }
 });
