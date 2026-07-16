@@ -6,7 +6,7 @@ export type IngredientState = {
   list: Ingredient[];
 };
 
-const initialState: IngredientState = {
+export const initialState: IngredientState = {
   list: [],
 };
 

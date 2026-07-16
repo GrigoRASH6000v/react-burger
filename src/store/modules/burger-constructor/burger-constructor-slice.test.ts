@@ -7,6 +7,7 @@ import burgerConstructorSlice, {
   removeIngredient,
   sortIngredient,
   clearConstructor,
+  initialState,
 } from './burger-constructor-slice';
 
 import type { IngredientForConstructor } from '@/types/Ingredient';
@@ -29,11 +30,6 @@ const ingredientSecond = (): IngredientForConstructor => ({
   type: 'bun',
 });
 
-const startState = {
-  bun: null,
-  ingredients: [],
-};
-
 describe('burgerConstructorSlice', () => {
   it('Должен возвращать начальное состояние', () => {
     const result = burgerConstructorSlice(undefined, { type: '' });
@@ -41,12 +37,12 @@ describe('burgerConstructorSlice', () => {
   });
 
   it('Редьюсер setBun, должен устанавливать булку (bun)', () => {
-    const result = burgerConstructorSlice(startState, setBun(ingredient()));
+    const result = burgerConstructorSlice(initialState, setBun(ingredient()));
     expect(result.bun).toEqual(ingredient());
   });
 
   it('Редьюсер addIngredient, должен добавить ингредиент в список ингредиентов', () => {
-    const result = burgerConstructorSlice(startState, addIngredient(ingredient()));
+    const result = burgerConstructorSlice(initialState, addIngredient(ingredient()));
     expect(result.ingredients).toEqual([ingredient()]);
   });
 
@@ -59,7 +55,7 @@ describe('burgerConstructorSlice', () => {
   it('Редьюсер clearConstructor, должен очищать стейт', () => {
     const fillState = { bun: ingredient(), ingredients: [ingredient()] };
     const result = burgerConstructorSlice(fillState, clearConstructor());
-    expect(result).toEqual(startState);
+    expect(result).toEqual(initialState);
   });
 
   it('Редьюсер sortIngredient, должен сортировать  игридиенты по индексу', () => {

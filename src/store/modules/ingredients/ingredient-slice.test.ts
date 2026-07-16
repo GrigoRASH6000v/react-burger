@@ -4,6 +4,7 @@ import { describe, it, expect } from 'vitest';
 import ingredientSlice, {
   setIngredients,
   selectIngredientsById,
+  initialState,
 } from './ingredient-slice';
 
 import type { IngredientState } from './ingredient-slice';
@@ -30,10 +31,7 @@ describe('counterSlice', () => {
   });
 
   it('Редьюсер setIngredients, должен устанавливать список ингридиентов', () => {
-    const startState = {
-      list: [],
-    };
-    const result = ingredientSlice(startState, setIngredients([ingredient()]));
+    const result = ingredientSlice(initialState, setIngredients([ingredient()]));
     expect(result.list).toEqual([ingredient()]);
   });
 

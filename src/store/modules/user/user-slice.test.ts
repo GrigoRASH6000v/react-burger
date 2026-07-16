@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 
 // eslint-disable-next-line import/no-named-as-default
-import userSlice, { setUser } from './user-slice';
+import userSlice, { setUser, initialState } from './user-slice';
 
 import type { User } from '@/types/user';
 
@@ -18,10 +18,7 @@ describe('userSlice', (): void => {
   });
 
   it('Редьюсер setUser, должен устанавливать данные юзера', () => {
-    const startState = {
-      user: null,
-    };
-    const result = userSlice(startState, setUser(user()));
+    const result = userSlice(initialState, setUser(user()));
     expect(result.user).toEqual(user());
   });
 });

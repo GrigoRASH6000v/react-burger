@@ -47,5 +47,7 @@ npm run deploy
 
 ссылка на сайт: https://nepman.website/
 
+Для подключения к серверу: ssh -l grigorash 111.88.157.214
+
 
 

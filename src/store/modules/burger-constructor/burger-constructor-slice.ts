@@ -8,7 +8,7 @@ type InitialState = {
   ingredients: IngredientForConstructor[];
 };
 
-const initialState: InitialState = {
+export const initialState: InitialState = {
   bun: null,
   ingredients: [],
 };

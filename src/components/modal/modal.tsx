@@ -49,6 +49,7 @@ export const Modal = ({
         <div className={styles.header}>
           {title && <h2 className={titleClass}>{title}</h2>}
           <button
+            data-testid="close-modal-button"
             className={styles.close_button}
             onClick={onClose}
             aria-label="Закрыть модальное окно"
