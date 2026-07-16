@@ -9,4 +9,5 @@ export type DropZoneProps = {
   onEnter: (item: ShortIngredient) => void;
   onLeave: (item: ShortIngredient) => void;
   className?: string;
+  dataTestid?: string;
 };

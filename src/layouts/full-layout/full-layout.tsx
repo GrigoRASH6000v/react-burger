@@ -7,12 +7,14 @@ import { Outlet } from 'react-router-dom';
 
 import { AppHeader } from '@components/app-header/app-header.tsx';
 import { ErrorMessage } from '@components/error-message/error-message.tsx';
+import { usePageTracking } from '@hooks/usePageTracking.ts';
 
 import type { Ingredient } from '@/types/Ingredient.ts';
 
 import styles from './full-layout.module.css';
 
 export const FullLayout = (): React.JSX.Element => {
+  usePageTracking();
   const { data: dataIngredients, isLoading, isError } = useGetIngredientsQuery();
 
   const dispatch = useAppDispatch();

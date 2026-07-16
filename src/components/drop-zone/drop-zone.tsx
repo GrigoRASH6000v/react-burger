@@ -13,6 +13,7 @@ export const DropZone = ({
   onEnter,
   onLeave,
   className = '',
+  dataTestid = '',
 }: DropZoneProps): React.JSX.Element => {
   const [dragItem, setDragItem] = useState<ShortIngredient | null>(null);
 
@@ -46,7 +47,7 @@ export const DropZone = ({
   }, [isOver, dragItem, onEnter, onLeave]);
 
   return (
-    <div ref={dropRef} className={className}>
+    <div ref={dropRef} className={className} data-testid={dataTestid}>
       {children}
     </div>
   );

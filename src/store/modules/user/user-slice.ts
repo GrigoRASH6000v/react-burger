@@ -6,7 +6,7 @@ type InitialState = {
   user: User | null;
 };
 
-const initialState: InitialState = {
+export const initialState: InitialState = {
   user: null,
 };
 

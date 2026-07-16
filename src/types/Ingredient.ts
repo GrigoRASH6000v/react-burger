@@ -1,7 +1,7 @@
 export type Ingredient = {
   _id: string;
   name: string;
-  type: 'bun' | 'main' | 'sauce';
+  type?: 'bun' | 'main' | 'sauce';
   proteins: number;
   fat: number;
   carbohydrates: number;

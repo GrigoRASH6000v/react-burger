@@ -13,11 +13,17 @@ export const IngredientDetails = ({
   return (
     <div className={styles.container}>
       <img
+        data-testid="ingredient-detail-image"
         src={image}
         className={styles.image}
         alt={`Изображение ингридиента: ${name}`}
       />
-      <span className="mb-8 text text_type_main-medium">{name}</span>
+      <span
+        data-testid="ingredient-detail-name"
+        className="mb-8 text text_type_main-medium"
+      >
+        {name}
+      </span>
       <div className={styles.table}>
         <div className={styles.col}>
           <span className="mb-2 text text_type_main-default text_color_inactive">

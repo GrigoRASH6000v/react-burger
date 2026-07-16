@@ -10,7 +10,15 @@ export const OrderStatus = ({
 }: OrderStatusProps): React.JSX.Element => {
   return (
     <div className={styles.container}>
-      <h3 className="mb-8 text text_type_digits-large">{identification}</h3>
+      {!!identification && (
+        <h3
+          className="mb-8 text text_type_digits-large"
+          data-testid="order-status-identification"
+        >
+          {identification}
+        </h3>
+      )}
+
       <span className="mb-15 text text_type_main-medium">идентификатор заказа</span>
       {status === 'success' && (
         <>
